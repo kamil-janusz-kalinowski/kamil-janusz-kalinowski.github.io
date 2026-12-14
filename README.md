@@ -30,4 +30,4 @@ Animacje grają domyślnie, także przy systemowym „ogranicz ruch”. Zatrzymu
 Prążki hologramu w nagłówku rysuje `tlo.js` (siła: stałe `LIGHT` i `DARK`); gradienty pasów są w `style.css` pod „ciemne pasy”.
 
 ## Języki
-`lang/<kod>.js` (pl, en, de, fr, es, it, zh, ja), wybór w `lang/wybor.js`: `?lang=de` w adresie, potem zapamiętany wybór, język przeglądarki, na końcu angielski. Polski jest wzorcem: każdą zmianę tekstu trzeba powtórzyć w pozostałych plikach. Nowy język: plik w `lang/` i jedna linia w `index.html`.
+`lang/<kod>.js` (pl, en, de, fr, es, it, zh, ja), lista z flagami w nagłówku (flagi rysowane w SVG w `app.js`), wybór w `lang/wybor.js`: `?lang=de` w adresie, potem zapamiętany wybór, język przeglądarki, na końcu angielski. Polski jest wzorcem: każdą zmianę tekstu trzeba powtórzyć w pozostałych plikach. Nowy język: plik w `lang/` i jedna linia w `index.html`.

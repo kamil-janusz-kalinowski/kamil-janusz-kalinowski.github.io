@@ -61,15 +61,34 @@
   $("motion").addEventListener("click", () => setMotion(!moving));
 
   /* wybór języka: zapamiętany i widoczny w adresie, więc link w danym języku można komuś wysłać */
-  $("lang").setAttribute("aria-label", ui.langLabel);
-  $("lang").append(...Object.entries(window.LANGS).map(([key, l]) =>
-    el("option", { value: key, lang: l.code, selected: key === window.LANG_KEY }, l.native)));
-  $("lang").addEventListener("change", (e) => {
-    try { localStorage.setItem("jezyk", e.target.value); } catch (err) { /* jw. */ }
-    const url = new URL(location.href);
-    url.searchParams.set("lang", e.target.value);
-    location.assign(url);
-  });
+  /* flagi rysowane w SVG, bo Windows nie ma flag w emoji; angielski = flaga brytyjska */
+  const star = (x, y, r) => { const p = []; for (let n = 0; n < 10; n++) { const a = -Math.PI / 2 + n * Math.PI / 5, q = n % 2 ? r * 0.4 : r; p.push((x + q * Math.cos(a)).toFixed(2) + "," + (y + q * Math.sin(a)).toFixed(2)); } return `<polygon points="${p.join(" ")}" fill="#ffde00"/>`; };
+  const bands = (colors, across) => colors.map((c, n) => across
+    ? `<rect y="${(n * 20) / colors.length}" width="30" height="${20 / colors.length}" fill="${c}"/>`
+    : `<rect x="${(n * 30) / colors.length}" width="${30 / colors.length}" height="20" fill="${c}"/>`).join("");
+  const FLAGS = {
+    pl: ["0 0 30 20", bands(["#fff", "#dc143c"], true)],
+    en: ["0 0 60 30", '<clipPath id="uj"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uj)" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/>'],
+    de: ["0 0 30 20", bands(["#000", "#dd0000", "#ffce00"], true)],
+    fr: ["0 0 30 20", bands(["#0055a4", "#fff", "#ef4135"])],
+    es: ["0 0 30 20", '<rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/>'],
+    it: ["0 0 30 20", bands(["#009246", "#fff", "#ce2b37"])],
+    zh: ["0 0 30 20", '<rect width="30" height="20" fill="#de2910"/>' + star(5, 5, 3) + star(10, 2, 1) + star(12, 4, 1) + star(12, 7, 1) + star(10, 9, 1)],
+    ja: ["0 0 30 20", '<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>']
+  };
+  function flag(key) {
+    const box = el("span", { class: "flag", "aria-hidden": "true" });
+    box.innerHTML = `<svg viewBox="${FLAGS[key][0]}" preserveAspectRatio="xMidYMid slice">${FLAGS[key][1]}</svg>`;
+    return box;
+  }
+  const address = (key) => { const url = new URL(location.href); url.searchParams.set("lang", key); return url.href; };
+  $("lang").append(
+    el("summary", { "aria-label": ui.langLabel }, flag(window.LANG_KEY), window.LANGS[window.LANG_KEY].native),
+    el("ul", null, Object.entries(window.LANGS).map(([key, l]) => el("li", null,
+      el("a", { href: address(key), lang: l.code, hreflang: l.code, "aria-current": key === window.LANG_KEY ? "true" : null,
+        onclick: () => { try { localStorage.setItem("jezyk", key); } catch (err) { /* jw. */ } } }, flag(key), l.native)))));
+  document.addEventListener("click", (e) => { if (!$("lang").contains(e.target)) $("lang").open = false; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("lang").open = false; });
   document.querySelector('meta[name="description"]').content = ui.metaDesc;
 
   /* nagłówek w stylu CV */
@@ -77,7 +96,8 @@
     const [name, words] = L.skills[key];
     return el("div", null, el("dt", null, name), el("dd", null, words));
   }));
-  $("languages").append(...L.languages.map(([name, level]) => el("div", null, el("dt", null, name), el("dd", null, level))));
+  /* kolejność w plikach językowych: polski, angielski */
+  $("languages").append(...L.languages.map(([name, level], n) => el("div", null, el("dt", null, flag(["pl", "en"][n]), name), el("dd", null, level))));
   /* doświadczenie i wykształcenie mają ten sam wiersz: okres z czasem trwania, a obok nazwa, miejsce i jedno zdanie.
      Nazwa prowadzi do karty tego wpisu na osi czasu */
   const row = (e) => el("li", null, el("span", { class: "when" }, e.when, el("small", null, duration(byId[e.item]))),

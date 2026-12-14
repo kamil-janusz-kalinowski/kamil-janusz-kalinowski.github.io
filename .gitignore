@@ -1,0 +1,6 @@
+.playwright-mcp/
+_podglad/
+# notatki robocze zostają lokalnie: repo ma być kiedyś publiczne (GitHub Pages)
+docs/
+# ryciny bez potwierdzonej licencji
+assets/prace/do-zgody/

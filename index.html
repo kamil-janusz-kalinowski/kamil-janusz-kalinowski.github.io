@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamil Kalinowski: computer vision and optical microscopy</title>
+<meta name="description" content="Experience, skills, publications and projects. Computer vision and optical microscopy, Warsaw University of Technology.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Kamil Kalinowski: computer vision and optical microscopy">
+<meta property="og:description" content="Experience, skills, publications and projects. Computer vision and optical microscopy, Warsaw University of Technology.">
+<!-- og:image i og:url: po ustaleniu adresu strony (obrazek musi mieć pełny adres) -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%231f3a73' stroke-width='3'/><circle cx='16' cy='16' r='7' fill='none' stroke='%231f3a73' stroke-width='3'/><circle cx='16' cy='16' r='2' fill='%231f3a73'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+<noscript>
+  <p style="max-width: 40rem; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif">Kamil Kalinowski: computer vision and optical microscopy, Warsaw University of Technology. This page needs JavaScript. Profiles: <a href="https://www.linkedin.com/in/kamilkalinowski98">LinkedIn</a>, <a href="https://github.com/kamil-janusz-kalinowski">GitHub</a>, <a href="https://orcid.org/0009-0002-9210-4335">ORCID</a>.</p>
+</noscript>
+<header>
+  <div class="hero">
+  <canvas class="fringes" aria-hidden="true"></canvas>
+  <div class="cv">
+  <nav data-label="navLabel">
+    <a href="#work" data-t="navWork"></a>
+    <a href="#timeline-section" data-t="navTimeline"></a>
+    <button type="button" id="motion"></button>
+    <select id="lang"></select>
+  </nav>
+
+  <div class="head">
+    <div class="title">
+      <h1 data-t="name"></h1>
+      <p class="role" data-t="role"></p>
+    </div>
+    <img class="portrait" src="assets/portret.jpg?v=3" width="840" height="1050" data-alt="photoAlt" alt="">
+    <div class="about">
+      <p class="summary" data-t="summary"></p>
+      <ul class="contact-list"></ul>
+      <div class="languages">
+        <strong data-t="languagesTitle"></strong>
+        <dl id="languages"></dl>
+      </div>
+    </div>
+  </div>
+
+  </div>
+  </div>
+
+  <div class="cv">
+  <section class="block-skills">
+    <h2 data-t="skillsTitle"></h2>
+    <dl id="skills"></dl>
+  </section>
+
+  <div class="record">
+    <section>
+      <h2 data-t="experienceTitle"></h2>
+      <ol id="experience" class="rows"></ol>
+    </section>
+    <section>
+      <h2 data-t="educationTitle"></h2>
+      <ol id="education" class="rows"></ol>
+      <details>
+        <summary data-t="coursesTitle"></summary>
+        <ul id="courses"></ul>
+      </details>
+    </section>
+  </div>
+  </div>
+</header>
+
+<main>
+  <div class="band">
+  <section id="work">
+    <h2 data-t="overviewTitle"></h2>
+    <div class="pubs-head">
+      <p class="count"><strong id="pubs-journals"></strong> <span data-t="pubsJournals"></span></p>
+      <p class="count minor"><strong id="pubs-conf"></strong> <span data-t="pubsConf"></span></p>
+      <p class="hint pubs-notes" data-t="overviewHint"></p>
+    </div>
+    <div id="tiles"></div>
+    <div class="conf">
+      <h3 data-t="confTitle"></h3>
+      <ul id="conf-list" class="papers"></ul>
+    </div>
+    <details class="credits">
+      <summary data-t="credits"></summary>
+      <ul id="credits"></ul>
+    </details>
+  </section>
+  </div>
+
+  <section id="timeline-section">
+    <h2 data-t="timelineTitle"></h2>
+    <div class="tl-head">
+      <p class="hint" data-t="timelineHint"></p>
+      <div class="tl-nav">
+        <button type="button" id="tl-prev" data-t="earlier"></button>
+        <button type="button" id="tl-next" data-t="later"></button>
+      </div>
+    </div>
+    <div id="tl-scroll"><div id="timeline"></div></div>
+    <article id="panel" aria-live="polite"></article>
+  </section>
+</main>
+
+<script src="data.js?v=15"></script>
+<script src="lang/pl.js?v=15"></script>
+<script src="lang/en.js?v=15"></script>
+<script src="lang/de.js?v=15"></script>
+<script src="lang/fr.js?v=15"></script>
+<script src="lang/es.js?v=15"></script>
+<script src="lang/it.js?v=15"></script>
+<script src="lang/zh.js?v=15"></script>
+<script src="lang/ja.js?v=15"></script>
+<script src="lang/wybor.js?v=15"></script>
+<script src="viz.js?v=15"></script>
+<script src="ilustracje.js?v=15"></script>
+<script src="filmy.js?v=15"></script>
+<script src="app.js?v=15"></script>
+<script src="tlo.js?v=15"></script>
+</body>
+</html>

@@ -59,7 +59,7 @@ window.VIZ = (function () {
   /* filmy.js: animacje na prawdziwych obrazach. Gdy brakuje pliku, rysowany jest schemat z tego pliku.
      Folder do-zgody/ jest poza repozytorium, dopóki nie ma potwierdzonego prawa do publikacji. */
   const films = {};
-  const HOLO = "assets/prace/hologram-qci.jpg";
+  const HOLO = "assets/prace/hologram-qci.webp";
   const EXTRA = { microshift: [HOLO] };         /* prawdziwe obrazy używane wewnątrz schematu */
   const images = new Map();
   function picture(src) {
@@ -389,8 +389,10 @@ window.VIZ = (function () {
   }
   function add(id, draw, seconds, images) { list[id] = { draw, seconds }; if (images) EXTRA[id] = images; }
   const sources = (id) => (films[id] ? films[id].images : EXTRA[id] || []);
+  /* płótno ma tyle pikseli, ile zajmuje na ekranie (najwyżej 2 na piksel CSS): kafelek na telefonie
+     to ok. 340 px szerokości zamiast stałych 1280 */
   function prepare(canvas, width) {
-    const k = Math.min(2, window.devicePixelRatio || 1) * (width / W);
+    const k = Math.min(2, window.devicePixelRatio || 1) * (Math.min(W, Math.max(120, width)) / W);
     canvas.width = Math.round(W * k); canvas.height = Math.round(H * k);
     const ctx = canvas.getContext("2d"); ctx.scale(canvas.width / W, canvas.height / H);
     return ctx;
@@ -402,17 +404,24 @@ window.VIZ = (function () {
   let playing = true;
   const play = (on) => { playing = on; };
   function mount(canvas, id, o = {}) {
-    const ctx = prepare(canvas, W);
-    let shown = "";
+    let ctx = null, size = 0, shown = "";
+    /* dopasowanie do szerokości na ekranie; drobne zmiany (pasek przewijania) nie przebudowują płótna */
+    function fit() {
+      const width = canvas.clientWidth || W;
+      if (ctx && Math.abs(width - size) < 16) return false;
+      size = width; ctx = prepare(canvas, width);
+      return true;
+    }
     const frame = (t) => {
+      if (!ctx) return;
       render(ctx, id, t, o.quiet);
       if (!o.onInfo) return;
       const i = info(id, t), key = i.step + "|" + i.source;
       if (key !== shown) { shown = key; o.onInfo(i); }
     };
     const seconds = (films[id] || list[id]).seconds, poster = films[id] ? films[id].poster : 0.8;
-    let visible = false, running = false, held = false, last = 0, start = null, t = o.phase || 0;
-    const paint = () => frame(playing ? t : poster);
+    let visible = false, running = false, held = false, last = 0, start = null, t = o.phase || 0, near = false;
+    const paint = () => { if (near) { fit(); frame(playing ? t : poster); } };
     function tick(now) {
       if (!visible || !canvas.isConnected) { running = false; return; }
       if (!playing) {
@@ -424,12 +433,22 @@ window.VIZ = (function () {
       }
       requestAnimationFrame(tick);
     }
-    paint();
-    sources(id).forEach((src) => picture(src).addEventListener("load", paint, { once: true }));
+    /* obrazy pobierają się i pierwsza klatka rysuje dopiero wtedy, gdy płótno jest blisko ekranu */
+    const nearby = new IntersectionObserver((e) => {
+      if (!e[e.length - 1].isIntersecting) return;
+      nearby.disconnect(); near = true; paint();
+      sources(id).forEach((src) => {
+        const im = picture(src), missing = () => { if (o.onMissing) o.onMissing(); };
+        if (!im.complete) { im.addEventListener("load", paint, { once: true }); im.addEventListener("error", missing, { once: true }); }
+        else if (!im.naturalWidth) missing();
+      });
+    }, { rootMargin: "100% 0px" });
+    nearby.observe(canvas);
     new IntersectionObserver((e) => {
       visible = e[e.length - 1].isIntersecting;
       if (visible && !running) { running = true; requestAnimationFrame(tick); }
     }).observe(canvas);
+    new ResizeObserver(() => { if (near && fit()) frame(playing ? t : poster); }).observe(canvas);
   }
   return { list, render, mount, play, add, film, films, W, H, base: "",
     kit: { C, TAU, clamp, seg, ease, mix, hash, field, label, line, dot, cross, gray, picture, isQuiet: () => quiet } };

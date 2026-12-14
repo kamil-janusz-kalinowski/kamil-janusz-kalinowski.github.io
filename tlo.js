@@ -10,14 +10,16 @@
   const LIGHT = 34, DARK = 42;
 
   function draw() {
-    const W = hero.offsetWidth, H = hero.offsetHeight;
+    const fullW = hero.offsetWidth, fullH = hero.offsetHeight, narrow = fullW <= 860;
+    /* na telefonie liczone w połowie rozdzielczości (4 razy mniej pikseli) i rozciągane przez CSS; prążki są tam i tak słabsze */
+    const k = narrow ? 2 : 1, W = Math.ceil(fullW / k), H = Math.ceil(fullH / k);
     field.width = W; field.height = H;
     const ctx = field.getContext("2d"), img = ctx.createImageData(W, H);
-    const narrow = W <= 860;
+    const spots = dots.map(([px, py, z, s]) => [(px * fullW) / k, (py * fullH) / k, z / (k * k), s / k]);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       let v = 0;
-      for (const [px, py, z, s] of dots) {
-        const dx = x - px * W, dy = y - py * H, r2 = dx * dx + dy * dy;
+      for (const [cx, cy, z, s] of spots) {
+        const dx = x - cx, dy = y - cy, r2 = dx * dx + dy * dy;
         if (r2 < 9 * s * s) v += Math.cos((Math.PI * r2) / z) * Math.exp(-r2 / (2 * s * s));
       }
       /* po lewej stoi tekst, więc prążki tam gasną; na telefonie są wszędzie słabsze */
@@ -29,12 +31,16 @@
     ctx.putImageData(img, 0, 0);
   }
 
-  let drawn = "", waiting = 0;
+  let drawn = "", waiting = 0, painted = false;
   new ResizeObserver(() => {
     const size = hero.offsetWidth + "x" + hero.offsetHeight;
     if (size === drawn) return;
     drawn = size;
     clearTimeout(waiting);
-    waiting = setTimeout(draw, field.width > 300 ? 150 : 0);
+    /* pierwsze rysowanie w wolnej chwili, żeby nie blokować startu strony */
+    const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 1500 }) : (f) => setTimeout(f, 300);
+    const first = () => (document.readyState === "complete" ? idle(draw) : addEventListener("load", () => idle(draw), { once: true }));
+    waiting = setTimeout(() => (painted ? draw() : first()), painted ? 150 : 0);
+    painted = true;
   }).observe(hero);
 })();

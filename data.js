@@ -27,13 +27,13 @@ window.DATA = {
     { id: "holloapp", lane: "project", from: "2025-04", to: "2026-05", approx: true, vis: ["holloapp"], pubs: ["jpp2026", "spie2025b"], links: [["GitHub", "https://github.com/QCI-LAB/QCI_HoLLoApp"]] },
 
     { id: "opto2021", lane: "outreach", from: "2021-06", to: "2021-07", approx: true, vis: ["kOpto21"] },
-    { id: "opto2024", lane: "outreach", from: "2024-07", to: "2024-07", vis: [], photo: "assets/opto2024.jpg" },
+    { id: "opto2024", lane: "outreach", from: "2024-07", to: "2024-07", vis: [], photo: "assets/opto2024.webp" },
     { id: "summer2024", lane: "outreach", from: "2024-09", to: "2024-09", vis: ["kSzkola"] },
     { id: "munich2025", lane: "outreach", from: "2025-06", to: "2025-06", vis: ["clearaim"], pubs: ["spie2025a"] },
     { id: "pko2025", lane: "outreach", from: "2025-07", to: "2025-07", vis: ["clearaim"] },
     { id: "stypendium", lane: "outreach", from: "2026-03", to: "2026-03", yearOnly: true, vis: ["kStypendium"] },
     { id: "reviews", lane: "outreach", from: "2025-06", to: "2026-08", approx: true, vis: ["kRecenzje"] },
-    { id: "cpsoc2026", lane: "outreach", from: "2026-09", to: "2026-09", vis: [], photo: "assets/przy-posterze.jpg", photoAlt: "posterAlt" }
+    { id: "cpsoc2026", lane: "outreach", from: "2026-09", to: "2026-09", vis: [], photo: "assets/przy-posterze.webp", photoAlt: "posterAlt" }
   ],
 
   /* wpisy powiązane: klikalne w karcie i obrysowane na osi. Konferencja prowadzi do projektu,

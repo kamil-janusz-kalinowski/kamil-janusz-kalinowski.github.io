@@ -12,8 +12,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%231f3a73' stroke-width='3'/><circle cx='16' cy='16' r='7' fill='none' stroke='%231f3a73' stroke-width='3'/><circle cx='16' cy='16' r='2' fill='%231f3a73'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <noscript>
@@ -35,7 +36,7 @@
       <h1 data-t="name"></h1>
       <p class="role" data-t="role"></p>
     </div>
-    <img class="portrait" src="assets/portret.jpg?v=3" width="840" height="1050" data-alt="photoAlt" alt="">
+    <img class="portrait" decoding="async" fetchpriority="high" src="assets/portret.jpg?v=3" width="840" height="1050" data-alt="photoAlt" alt="">
     <div class="about">
       <p class="summary" data-t="summary"></p>
       <ul class="contact-list"></ul>
@@ -107,20 +108,12 @@
   </section>
 </main>
 
-<script src="data.js?v=16"></script>
-<script src="lang/pl.js?v=16"></script>
-<script src="lang/en.js?v=16"></script>
-<script src="lang/de.js?v=16"></script>
-<script src="lang/fr.js?v=16"></script>
-<script src="lang/es.js?v=16"></script>
-<script src="lang/it.js?v=16"></script>
-<script src="lang/zh.js?v=16"></script>
-<script src="lang/ja.js?v=16"></script>
-<script src="lang/wybor.js?v=16"></script>
-<script src="viz.js?v=16"></script>
-<script src="ilustracje.js?v=16"></script>
-<script src="filmy.js?v=16"></script>
-<script src="app.js?v=16"></script>
-<script src="tlo.js?v=16"></script>
+<script src="data.js?v=17"></script>
+<script src="lang/wybor.js?v=17"></script>
+<script src="viz.js?v=17"></script>
+<script src="ilustracje.js?v=17"></script>
+<script src="filmy.js?v=17"></script>
+<script src="app.js?v=17"></script>
+<script src="tlo.js?v=17"></script>
 </body>
 </html>

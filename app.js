@@ -83,8 +83,8 @@
   }
   const address = (key) => { const url = new URL(location.href); url.searchParams.set("lang", key); return url.href; };
   $("lang").append(
-    el("summary", { "aria-label": ui.langLabel }, flag(window.LANG_KEY), window.LANGS[window.LANG_KEY].native),
-    el("ul", null, Object.entries(window.LANGS).map(([key, l]) => el("li", null,
+    el("summary", { "aria-label": ui.langLabel }, flag(window.LANG_KEY), window.LANG_LIST[window.LANG_KEY].native),
+    el("ul", null, Object.entries(window.LANG_LIST).map(([key, l]) => el("li", null,
       el("a", { href: address(key), lang: l.code, hreflang: l.code, "aria-current": key === window.LANG_KEY ? "true" : null,
         onclick: () => { try { localStorage.setItem("jezyk", key); } catch (err) { /* jw. */ } } }, flag(key), l.native)))));
   document.addEventListener("click", (e) => { if (!$("lang").contains(e.target)) $("lang").open = false; });
@@ -130,12 +130,10 @@
       el("button", { type: "button", class: "tile", onclick: () => showOnTimeline(o.item) },
         canvas, el("strong", null, name), el("span", null, line), note ? el("small", null, note) : null),
       el("ul", { class: "papers" }, o.pubs.map((id) => paper(pubById[id])))));
-    V.mount(canvas, o.viz, { quiet: true, phase: (n * 0.37) % 1 });
-    if (!D.sources[o.viz]) return;
-    const li = el("li", null, el("strong", null, name + ": "), credit(o.viz));
-    $("credits").append(li);
-    /* ryciny spoza repozytorium: bez pliku nie ma czego podpisywać */
-    if (V.films[o.viz]) el("img", { onerror: () => li.remove() }).src = V.films[o.viz].images[0];
+    const li = D.sources[o.viz] ? el("li", null, el("strong", null, name + ": "), credit(o.viz)) : null;
+    if (li) $("credits").append(li);
+    /* ryciny spoza repozytorium: bez pliku nie ma czego podpisywać (wiadomo dopiero, gdy kafelek zbliży się do ekranu) */
+    V.mount(canvas, o.viz, { quiet: true, phase: (n * 0.37) % 1, onMissing: () => { if (li && V.films[o.viz]) li.remove(); } });
   });
 
   /* oś czasu: pozioma, w stałej skali i przewijana w bok. Kolejne lata ją wydłużają, niczego nie ściskają,
@@ -178,18 +176,24 @@
     const row = narrow.matches ? 44 : 30;
     let width = x((lastYear + 1) * 12);
     labels = [];
-    axis.querySelectorAll(".lanes").forEach((list) => {
+    /* najpierw wszystkie pomiary, potem wszystkie zmiany stylu: przeglądarka przelicza układ raz, a nie przy każdym wpisie */
+    const lists = [...axis.querySelectorAll(".lanes")].map((list) => ({
+      list, items: [...list.querySelectorAll("li:not(.now)")].map((li) => {
+        const label = li.querySelector(".label"), bar = li.querySelector(".bar");
+        return { li, label, left: li.offsetLeft, size: li.offsetWidth, text: label.offsetWidth, bar: bar.offsetWidth };
+      })
+    }));
+    lists.forEach(({ list, items }) => {
       const taken = [], last = [];
-      list.querySelectorAll("li:not(.now)").forEach((li) => {
-        const left = li.offsetLeft, right = left + li.offsetWidth;
+      items.forEach((m) => {
+        const left = m.left, right = left + m.size;
         let n = taken.findIndex((r) => r + 14 <= left);
         if (n < 0) n = taken.length;
         taken[n] = right;
-        li.style.top = `${n * row + 3}px`;
+        m.li.style.top = `${n * row + 3}px`;
         width = Math.max(width, right + 16);
         /* miejsce na napis: do następnego wpisu w tym samym torze */
-        const label = li.querySelector(".label"), bar = li.querySelector(".bar");
-        const info = { label, left, slack: li.offsetWidth - label.offsetWidth, bar: bar.offsetWidth, room: Infinity };
+        const info = { label: m.label, left, slack: m.size - m.text, bar: m.bar, room: Infinity };
         if (last[n]) last[n].room = left - last[n].right - 14;
         info.right = right;
         last[n] = info;
@@ -259,7 +263,7 @@
   }
   function visual(item) {
     const title = L.items[item.id].title;
-    if (item.photo) return el("figure", null, el("img", { class: "photo-vis", src: item.photo, alt: item.photoAlt ? ui[item.photoAlt] : title }));
+    if (item.photo) return el("figure", null, el("img", { class: "photo-vis", loading: "lazy", decoding: "async", src: item.photo, alt: item.photoAlt ? ui[item.photoAlt] : title }));
     const box = el("div", { class: "visual" }, figure(item.vis[0], title));
     if (item.vis.length > 1) {
       const tabs = el("div", { class: "tabs", role: "group" }, item.vis.map((id, n) =>
@@ -279,7 +283,7 @@
      niżej pola zależne od rodzaju wpisu, opisane w lang/pl.js przy items. Metody i technologie pokazują się
      tylko przy projektach i pracy. Nagłówki pól: card w pliku języka, a gdy go brak, angielskie.
      Język bez rozbudowanych pól (lead) pokazuje dawny krótki opis (text). */
-  const C = Object.assign({}, window.LANGS.en.card, L.card);
+  const C = L.card;
   const quote = (s) => (C.quote ? C.quote(s) : `“${s}”`);
   function related(item) {
     return (D.related[item.id] || []).filter((id) => byId[id]).map((id) =>

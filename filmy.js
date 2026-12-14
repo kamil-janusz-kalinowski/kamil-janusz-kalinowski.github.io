@@ -29,7 +29,7 @@
   const CLEAR = {"hours":[0.002,0.002,0.014,0.046,0.111,0.211,0.378,0.578,0.861,1.228,1.712,2.248,2.997,3.746,4.602,5.672,6.957,8.241,9.846,11.559,13.485,15.519,17.873,20.442,23.225,26.221,29.753,33.285,37.245,41.205,45.272,50.302,55.333,60.256,66.249,71.815],"tmax":71.81,"area":[38.9,38.9,38.9,38.9,39.9,40.8,41.8,41.8,41.8,41.5,41.3,40,40,40.5,41.6,43.2,43.7,45.4,47,49.4,51.1,53.3,55.7,57,58.8,60.2,61.2,62.6,63.4,64.6,64.9,65.4,65.8,66.1,66.5,66.7,66.8,66.8,67.1,67.1,66.9,66.9,66.8,66.8,66.8,66.8,66.8,66.7,66.7,66.7,66.7,66.7,66.7,66.7,66.8,66.7,66.7,66.8,66.7,66.5,66.8,66.4,66.4,66.5,66.5,66.4,66.4,66.4,66.4,66.4,66.4,66.4,66.4,66.4,66.4,66.4,66.4,66.4,66.3,66.3,66.3,66.2,66.2,66.2,66.2,66,66,66,66,66],"clear":[45.8,45.8,45.8,45.8,46.3,48.1,50.8,50.8,50.8,50.8,50.8,50.8,50.8,51.4,53.2,53.5,55.8,56.7,57.1,57.1,57,57,57.4,57.4,57.1,57.1,57.4,57.9,57.9,58.3,59.1,59.6,60,60.1,60.2,60,60,60.3,60.5,60.8,61,61.2,61.7,61.9,62.3,62.1,62.1,62.2,62.4,62.7,62.8,63,63.1,63.1,63.5,63.4,63.5,64,63.8,63.9,64.4,63.4,63.4,63.3,63.3,63.4,63.4,63.6,63.6,63.6,63.5,63.4,63.4,63.4,63.3,63.3,63.5,63.6,63.7,63.8,63.9,63.9,64,64.1,64.2,64.3,64.3,64.3,64.4,64.4]};
   const hoursText = (h) => (h < 1 ? Math.max(1, Math.round(h * 60)) + " min" : (h < 10 ? (Math.round(h * 10) / 10).toLocaleString(window.LANG_KEY) : Math.round(h)) + " h");
   V.film("clearaim", {
-    images: [OWN + "clearaim-przebieg.jpg"], seconds: 14, poster: 0.9,
+    images: [OWN + "clearaim-przebieg.webp"], seconds: 14, poster: 0.9,
     step: (t) => (t < 0.06 ? "clear0" : t < 0.86 ? "clearRun" : t < 0.94 ? "clear71" : "clearBack"),
     draw(ctx, t, [sheet]) {
       /* u: położenie w przebiegu 0..1; na końcu szybki powrót tymi samymi klatkami */
@@ -75,7 +75,7 @@
     hybrid: [59, 49, 47, 39, 35, 26, 22, 12, 10, 2, 3, 11, 13, 21, 25, 33, 37, 45, 49, 57, 61, 71, 71, 83, 85, 94, 98, 107, 113, 119]
   };
   V.film("microshift", {
-    images: [OWN + "mikroprzesuwy-hologram.jpg"], seconds: 13, poster: 0.8,
+    images: [OWN + "mikroprzesuwy-hologram.webp"], seconds: 13, poster: 0.8,
     step: (t) => (t < 0.52 ? "microScan" : t < 0.84 ? "microLost" : "microKept"),
     draw(ctx, t, [holo]) {
       const last = SCAN.real.length - 1, f = seg(t, 0.05, 0.84) * last, back = go(t, 0.93, 1);
@@ -128,7 +128,7 @@
   const SPOTS = [[502, 384], [559, 384], [612, 384], [470, 428], [527, 426], [584, 425], [637, 426], [438, 473], [494, 473], [552, 472],
     [610, 472], [661, 471], [463, 520], [520, 520], [577, 518], [630, 514], [488, 561], [544, 559], [600, 558]];
   V.film("vortex", {
-    images: [OWN + "wiry-plamki.jpg", OWN + "wiry-korekcja-1.jpg", OWN + "wiry-korekcja-2.jpg", OWN + "wiry-korekcja-3.jpg"], seconds: 11, poster: 0.84,
+    images: [OWN + "wiry-plamki.webp", OWN + "wiry-korekcja-1.webp", OWN + "wiry-korekcja-2.webp", OWN + "wiry-korekcja-3.webp"], seconds: 11, poster: 0.84,
     step: (t) => (t < 0.42 ? "vortexDetect" : t < 0.68 ? "vortexBad" : "vortexFixed"),
     draw(ctx, t, [spots, clean, bad, fixed]) {
       const s = 372 / 272;
@@ -159,7 +159,7 @@
 
   /* HoLLoApp: aplikacja, surowy hologram wyrasta z jej okna, potem amplituda i faza */
   V.film("holloapp", {
-    images: [OWN + "hollo-2.jpg", OWN + "hologram-qci.jpg", OWN + "hollo-4.jpg"], seconds: 13, poster: 0.86,
+    images: [OWN + "hollo-2.webp", OWN + "hologram-qci.webp", OWN + "hollo-4.webp"], seconds: 13, poster: 0.86,
     step: (t) => (t < 0.25 || t >= 0.95 ? "holloApp" : t < 0.51 ? "holloRaw" : t < 0.74 ? "holloAmp" : "holloPhase"),
     draw(ctx, t, [app, raw, result]) {
       const whole = [-90.5, 0, 1147, 645], near = [80, 74, 760, 427]; /* cała aplikacja, bez przycinania */
@@ -228,7 +228,7 @@
 
   /* Rogówka: środek oka, rozwinięcie pierścienia, śledzenie prążków i naniesienie ich z powrotem na oko */
   V.film("cornea", {
-    images: [OWN + "oko-1.jpg", OWN + "oko-3.jpg", OWN + "oko-4.jpg", OWN + "oko-5.jpg"], seconds: 13, poster: 0.87,
+    images: [OWN + "oko-1.webp", OWN + "oko-3.webp", OWN + "oko-4.webp", OWN + "oko-5.webp"], seconds: 13, poster: 0.87,
     step: (t) => (t < 0.14 ? "cornea2" : t < 0.5 ? "cornea3" : t < 0.72 ? "cornea4" : "cornea5"),
     draw(ctx, t, [eye, unwrapped, tracked, contours]) {
       const src = [0, 5, 1166, 1166], dest = [0, 0, 360, 360], cx = 195, cy = 173;
@@ -257,7 +257,7 @@
 
   /* Naczynia dna oka: kolejne etapy przychodzą z linią skanującą, a lupa po prawej krąży po naczyniach */
   V.film("fundus", {
-    images: [1, 2, 3, 4].map((n) => `${OWN}dno-${n}.jpg`), seconds: 16, poster: 0.9,
+    images: [1, 2, 3, 4].map((n) => `${OWN}dno-${n}.webp`), seconds: 16, poster: 0.9,
     step: (t) => "dno" + (Math.floor(t * 4) + 1),
     draw(ctx, t, frames) {
       const n = Math.floor(t * 4), u = t * 4 - n, now = frames[n], prev = frames[(n + 3) % 4];

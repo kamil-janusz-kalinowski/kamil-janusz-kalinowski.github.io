@@ -200,7 +200,7 @@
   }
 
   /* QCI Lab: prawdziwy hologram */
-  const HOLO = OWN + "hologram-qci.jpg";
+  const HOLO = OWN + "hologram-qci.webp";
   function holo(ctx, t) {
     const im = picture(HOLO);
     if (!im.naturalWidth) return center(ctx, T().holo, 184);

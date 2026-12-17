@@ -168,7 +168,7 @@ card: {
       thesis: { about: "Un montage pour l’étude de préformes de fibres optiques.", supervisor: "Pr Wacław Urbańczyk" },
       learned: [
         "Des bases en mathématiques et en physique : de la mécanique et de l’électrodynamique à la mécanique quantique et à la physique du solide.",
-        "Optique physique, fibres optiques, spectroscopie, sources et détecteurs de lumière. Les cours d’optique physique et de fibres optiques étaient donnés par le Pr Urbańczyk, plus tard directeur de mes mémoires.",
+        "Optique physique, fibres optiques, spectroscopie, sources et détecteurs de lumière.",
         "Programmation procédurale et orientée objet, méthodes numériques, MATLAB, et LabVIEW pour piloter des expériences.",
         "Travail en laboratoire : physique, électronique, semi-conducteurs, fibres optiques, ainsi qu’un stage en entreprise."
       ],
@@ -210,15 +210,6 @@ card: {
       thesis: {
         about: "Trois piliers : multiplexage de l’information holographique, estimation précise des décalages sous-pixel et reconstruction du champ optique. La thèse s’inscrit dans le projet ERC NaNoLens. Discipline : automatique, électronique, électrotechnique et technologies spatiales.",
         supervisor: "Pr Maciej Trusiak"
-      },
-      program: {
-        title: "Cours validés",
-        groups: [
-          ["Méthodes du chercheur", "Practical logic; Managing information and knowledge: the Scientist’s toolbox; Effective presentations in science, teaching and business; Legal and ethical aspects of research"],
-          ["Enseignement", "Méthodologie de l’enseignement supérieur"],
-          ["Analyse de données et modélisation", "Bayesian data analysis; Modeling of social behavior"],
-          ["Philosophie des sciences", "Introduction to the Philosophy of Quantum Mechanics; The illusion of knowledge and the limits of cognition"]
-        ]
       }
     },
     spie: {
@@ -343,8 +334,7 @@ card: {
         "J’ai conçu et écrit tout l’outil, de la segmentation au rapport.",
         "J’ai mis en place la segmentation des coupes avec le modèle SAM, puis SAM2.",
         "J’ai ajouté la mesure de la surface et de la transparence au cours du temps, ainsi que des rapports comparant tissus, solutions et épaisseurs de coupe.",
-        "En 2026, j’ai étendu l’outil pour traiter toute la base de mesures pluriannuelle de l’équipe, avec contrôle de la complétude des données.",
-        "J’ai formé une collègue sans expérience en programmation à utiliser l’outil en autonomie."
+        "En 2026, j’ai étendu l’outil pour traiter toute la base de mesures pluriannuelle de l’équipe, avec contrôle de la complétude des données."
       ],
       how: [
         "Une caméra enregistre la coupe pendant de nombreuses heures de clarification.",
@@ -379,8 +369,7 @@ card: {
       role: [
         "J’ai comparé des méthodes de recalage d’images (corrélation de phase, Lucas-Kanade, ECC) sur des mesures à déplacement connu.",
         "J’ai proposé une méthode hybride : la corrélation de phase pour l’estimation grossière, Lucas-Kanade pour l’estimation fine.",
-        "J’ai réalisé les mesures avec une caméra et une platine piézoélectrique.",
-        "J’ai rédigé l’article en tant que premier auteur."
+        "J’ai réalisé les mesures avec une caméra et une platine piézoélectrique."
       ],
       how: [
         "Une platine piézoélectrique déplace l’échantillon d’un pas donné et la caméra enregistre des hologrammes.",
@@ -423,7 +412,7 @@ card: {
     },
     munich2025: {
       title: "Présentation à SPIE Optical Metrology", place: "Munich",
-      lead: "J’ai présenté ClearAIM : la mesure automatique de la transparence et de la surface d’une coupe de tissu pendant la clarification. Le déplacement a été cofinancé par le programme Initiative d’excellence (IDUB) de l’École polytechnique de Varsovie.",
+      lead: "J’ai présenté ClearAIM : la mesure automatique de la transparence et de la surface d’une coupe de tissu pendant la clarification.",
       event: { type: "Présentation orale", name: "SPIE Optical Metrology 2025", date: "23–26 juin 2025", title: "Dynamic quantitative monitoring of tissue optical clearing" }
     },
     pko2025: {

@@ -168,7 +168,7 @@ card: {
       thesis: { about: "Ein Aufbau zur Untersuchung von Glasfaser-Preformen.", supervisor: "Prof. Wacław Urbańczyk" },
       learned: [
         "Grundlagen in Mathematik und Physik: von Mechanik und Elektrodynamik bis zu Quantenmechanik und Festkörperphysik.",
-        "Physikalische Optik, Lichtwellenleiter, Spektroskopie, Lichtquellen und Detektoren. Die Vorlesungen zu physikalischer Optik und Lichtwellenleitern hielt Prof. Urbańczyk, später Betreuer meiner Abschlussarbeiten.",
+        "Physikalische Optik, Lichtwellenleiter, Spektroskopie, Lichtquellen und Detektoren.",
         "Prozedurale und objektorientierte Programmierung, numerische Methoden, MATLAB sowie LabVIEW zur Steuerung von Experimenten.",
         "Laborarbeit: Physik, Elektronik, Halbleiter, Lichtwellenleiter, dazu ein Industriepraktikum."
       ],
@@ -210,15 +210,6 @@ card: {
       thesis: {
         about: "Drei Säulen: Multiplexing holographischer Information, präzise Schätzung von Subpixel-Verschiebungen und Rekonstruktion des optischen Feldes. Die Arbeit ist Teil des ERC-Projekts NaNoLens. Disziplin: Automatik, Elektronik, Elektrotechnik und Raumfahrttechnologien.",
         supervisor: "Prof. Dr. habil. Maciej Trusiak"
-      },
-      program: {
-        title: "Abgeschlossene Kurse",
-        groups: [
-          ["Handwerkszeug des Forschers", "Practical logic; Managing information and knowledge: the Scientist’s toolbox; Effective presentations in science, teaching and business; Legal and ethical aspects of research"],
-          ["Lehre", "Methodik der Hochschullehre"],
-          ["Datenanalyse und Modellierung", "Bayesian data analysis; Modeling of social behavior"],
-          ["Wissenschaftsphilosophie", "Introduction to the Philosophy of Quantum Mechanics; The illusion of knowledge and the limits of cognition"]
-        ]
       }
     },
     spie: {
@@ -343,8 +334,7 @@ card: {
         "Ich habe das gesamte Werkzeug entworfen und geschrieben, von der Segmentierung bis zum Bericht.",
         "Ich habe die Segmentierung der Schnitte mit dem Modell SAM und später SAM2 eingeführt.",
         "Ich habe die Messung von Fläche und Transparenz über die Zeit sowie Berichte ergänzt, die Gewebe, Lösungen und Schnittdicken vergleichen.",
-        "2026 habe ich das Werkzeug so erweitert, dass es die gesamte mehrjährige Messdatenbank des Teams verarbeitet, mit Prüfung der Datenvollständigkeit.",
-        "Ich habe eine Kollegin ohne Programmiererfahrung für die selbstständige Arbeit mit dem Werkzeug eingearbeitet."
+        "2026 habe ich das Werkzeug so erweitert, dass es die gesamte mehrjährige Messdatenbank des Teams verarbeitet, mit Prüfung der Datenvollständigkeit."
       ],
       how: [
         "Eine Kamera nimmt den Schnitt über viele Stunden des Clearings auf.",
@@ -379,8 +369,7 @@ card: {
       role: [
         "Ich habe Methoden der Bildregistrierung (Phasenkorrelation, Lucas-Kanade, ECC) an Messungen mit bekannter Verschiebung verglichen.",
         "Ich habe eine hybride Methode vorgeschlagen: Phasenkorrelation für die grobe, Lucas-Kanade für die feine Schätzung.",
-        "Ich habe die Messungen mit Kamera und Piezotisch durchgeführt.",
-        "Ich habe die Arbeit als Erstautor verfasst."
+        "Ich habe die Messungen mit Kamera und Piezotisch durchgeführt."
       ],
       how: [
         "Ein Piezotisch verschiebt die Probe um einen vorgegebenen Schritt, die Kamera nimmt Hologramme auf.",
@@ -423,7 +412,7 @@ card: {
     },
     munich2025: {
       title: "Vortrag auf der SPIE Optical Metrology", place: "München",
-      lead: "Ich habe ClearAIM vorgestellt: die automatische Messung von Transparenz und Fläche eines Gewebeschnitts während des Clearings. Die Reise wurde vom Programm Exzellenzinitiative (IDUB) der TU Warschau mitfinanziert.",
+      lead: "Ich habe ClearAIM vorgestellt: die automatische Messung von Transparenz und Fläche eines Gewebeschnitts während des Clearings.",
       event: { type: "Vortrag", name: "SPIE Optical Metrology 2025", date: "23.–26. Juni 2025", title: "Dynamic quantitative monitoring of tissue optical clearing" }
     },
     pko2025: {

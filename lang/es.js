@@ -168,7 +168,7 @@ card: {
       thesis: { about: "Un montaje para el estudio de preformas de fibra óptica.", supervisor: "Prof. Wacław Urbańczyk" },
       learned: [
         "Una base de matemáticas y física: de la mecánica y la electrodinámica a la mecánica cuántica y la física del estado sólido.",
-        "Óptica física, fibras ópticas, espectroscopia, fuentes y detectores de luz. Las clases de óptica física y de fibras ópticas las impartía el Prof. Urbańczyk, más tarde director de mis trabajos de fin de estudios.",
+        "Óptica física, fibras ópticas, espectroscopia, fuentes y detectores de luz.",
         "Programación procedimental y orientada a objetos, métodos numéricos, MATLAB y LabVIEW para controlar experimentos.",
         "Trabajo de laboratorio: física, electrónica, semiconductores, fibras ópticas, además de unas prácticas en la industria."
       ],
@@ -210,15 +210,6 @@ card: {
       thesis: {
         about: "Tres pilares: multiplexación de la información holográfica, estimación precisa de desplazamientos subpíxel y reconstrucción del campo óptico. La tesis forma parte del proyecto ERC NaNoLens. Disciplina: automática, electrónica, electrotecnia y tecnologías espaciales.",
         supervisor: "Prof. Dr. Maciej Trusiak"
-      },
-      program: {
-        title: "Cursos superados",
-        groups: [
-          ["Herramientas del investigador", "Practical logic; Managing information and knowledge: the Scientist’s toolbox; Effective presentations in science, teaching and business; Legal and ethical aspects of research"],
-          ["Docencia", "Metodología de la enseñanza universitaria"],
-          ["Análisis de datos y modelización", "Bayesian data analysis; Modeling of social behavior"],
-          ["Filosofía de la ciencia", "Introduction to the Philosophy of Quantum Mechanics; The illusion of knowledge and the limits of cognition"]
-        ]
       }
     },
     spie: {
@@ -343,8 +334,7 @@ card: {
         "Diseñé y escribí toda la herramienta, de la segmentación al informe.",
         "Implanté la segmentación de los cortes con el modelo SAM y después con SAM2.",
         "Añadí la medida de la superficie y de la transparencia en el tiempo, e informes que comparan tejidos, soluciones y grosores de corte.",
-        "En 2026 amplié la herramienta para procesar toda la base de medidas plurianual del equipo, con control de la integridad de los datos.",
-        "Formé a una compañera sin experiencia en programación para trabajar con la herramienta por su cuenta."
+        "En 2026 amplié la herramienta para procesar toda la base de medidas plurianual del equipo, con control de la integridad de los datos."
       ],
       how: [
         "Una cámara registra el corte durante muchas horas de aclaramiento.",
@@ -379,8 +369,7 @@ card: {
       role: [
         "Comparé métodos de registro de imágenes (correlación de fase, Lucas-Kanade, ECC) en medidas con desplazamiento conocido.",
         "Propuse un método híbrido: correlación de fase para la estimación gruesa y Lucas-Kanade para la fina.",
-        "Realicé las medidas con una cámara y una plataforma piezoeléctrica.",
-        "Redacté el artículo como primer autor."
+        "Realicé las medidas con una cámara y una plataforma piezoeléctrica."
       ],
       how: [
         "Una plataforma piezoeléctrica desplaza la muestra un paso fijado y la cámara registra hologramas.",
@@ -423,7 +412,7 @@ card: {
     },
     munich2025: {
       title: "Ponencia en SPIE Optical Metrology", place: "Múnich",
-      lead: "Presenté ClearAIM: la medida automática de la transparencia y la superficie de un corte de tejido durante el aclaramiento. El viaje fue cofinanciado por el programa Iniciativa de Excelencia (IDUB) de la Universidad Politécnica de Varsovia.",
+      lead: "Presenté ClearAIM: la medida automática de la transparencia y la superficie de un corte de tejido durante el aclaramiento.",
       event: { type: "Ponencia", name: "SPIE Optical Metrology 2025", date: "23–26 de junio de 2025", title: "Dynamic quantitative monitoring of tissue optical clearing" }
     },
     pko2025: {

@@ -172,7 +172,7 @@ card: {
       thesis: { about: "光ファイバープリフォームを調べるための装置。", supervisor: "Wacław Urbańczyk 教授" },
       learned: [
         "数学と物理の基礎：力学、電磁気学から量子力学、固体物理まで。",
-        "物理光学、光ファイバー、分光学、光源と検出器。物理光学と光ファイバーの講義は Urbańczyk 教授が担当し、のちに私の学位論文の指導教員となりました。",
+        "物理光学、光ファイバー、分光学、光源と検出器。",
         "手続き型およびオブジェクト指向プログラミング、数値計算法、MATLAB、実験制御のための LabVIEW。",
         "実験室での作業：物理、電子工学、半導体、光ファイバー、さらに企業でのインターンシップ。"
       ],
@@ -214,15 +214,6 @@ card: {
       thesis: {
         about: "三つの柱：ホログラフィック情報の多重化、サブピクセル変位の高精度推定、光波面の再構成。本研究は ERC プロジェクト NaNoLens の一部です。分野：自動制御、電子工学、電気工学、宇宙技術。",
         supervisor: "Maciej Trusiak 教授"
-      },
-      program: {
-        title: "修了した科目",
-        groups: [
-          ["研究者の基礎技能", "Practical logic; Managing information and knowledge: the Scientist’s toolbox; Effective presentations in science, teaching and business; Legal and ethical aspects of research"],
-          ["教育", "大学教育の方法論"],
-          ["データ解析とモデリング", "Bayesian data analysis; Modeling of social behavior"],
-          ["科学哲学", "Introduction to the Philosophy of Quantum Mechanics; The illusion of knowledge and the limits of cognition"]
-        ]
       }
     },
     spie: {
@@ -347,8 +338,7 @@ card: {
         "セグメンテーションからレポートまで、ツール全体を設計して書きました。",
         "SAM モデル、のちに SAM2 による切片のセグメンテーションを導入しました。",
         "面積と透明度の時間変化の測定と、組織・溶液・切片の厚さを比較するレポートを追加しました。",
-        "2026年には、チームが数年かけて蓄積した測定データベース全体を扱えるようにツールを拡張し、データの完全性チェックも加えました。",
-        "プログラミング経験のない同僚が、このツールを一人で使えるように指導しました。"
+        "2026年には、チームが数年かけて蓄積した測定データベース全体を扱えるようにツールを拡張し、データの完全性チェックも加えました。"
       ],
       how: [
         "カメラが、何時間にもわたる透明化の間、切片を記録します。",
@@ -383,8 +373,7 @@ card: {
       role: [
         "変位が既知の測定データで、画像位置合わせ手法（位相相関、Lucas-Kanade、ECC）を比較しました。",
         "ハイブリッド手法を提案しました：粗い推定に位相相関、細かい推定に Lucas-Kanade。",
-        "カメラとピエゾステージを使って測定を行いました。",
-        "筆頭著者として論文を執筆しました。"
+        "カメラとピエゾステージを使って測定を行いました。"
       ],
       how: [
         "ピエゾステージが試料を決まったステップで動かし、カメラがホログラムを記録します。",
@@ -427,7 +416,7 @@ card: {
     },
     munich2025: {
       title: "SPIE Optical Metrology での口頭発表", place: "ミュンヘン",
-      lead: "ClearAIM を発表しました：組織透明化中の切片の透明度と面積の自動測定。渡航費の一部は、ワルシャワ工科大学の卓越研究イニシアチブ（IDUB）の助成を受けました。",
+      lead: "ClearAIM を発表しました：組織透明化中の切片の透明度と面積の自動測定。",
       event: { type: "口頭発表", name: "SPIE Optical Metrology 2025", date: "2025年6月23–26日", title: "Dynamic quantitative monitoring of tissue optical clearing" }
     },
     pko2025: {

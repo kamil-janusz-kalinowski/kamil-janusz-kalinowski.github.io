@@ -167,7 +167,7 @@ card: {
       thesis: { about: "A setup for examining fibre-optic preforms.", supervisor: "Prof. Wacław Urbańczyk" },
       learned: [
         "A foundation in mathematics and physics: from mechanics and electrodynamics to quantum mechanics and solid-state physics.",
-        "Physical optics, optical fibres, spectroscopy, light sources and detectors. The lectures on physical optics and optical fibres were given by Prof. Urbańczyk, later my thesis supervisor.",
+        "Physical optics, optical fibres, spectroscopy, light sources and detectors.",
         "Procedural and object-oriented programming, numerical methods, MATLAB, and LabVIEW for controlling experiments.",
         "Laboratory work: physics, electronics, semiconductors, optical fibres, plus an industrial placement."
       ],
@@ -209,15 +209,6 @@ card: {
       thesis: {
         about: "Three pillars: multiplexing of holographic information, precise estimation of sub-pixel shifts, and reconstruction of the optical field. The thesis is part of the ERC NaNoLens project. Discipline: automation, electronics, electrical engineering and space technologies.",
         supervisor: "Prof. Maciej Trusiak, DSc"
-      },
-      program: {
-        title: "Completed courses",
-        groups: [
-          ["Researcher’s workshop", "Practical logic; Managing information and knowledge: the Scientist’s toolbox; Effective presentations in science, teaching and business; Legal and ethical aspects of research"],
-          ["Teaching", "Methodology of academic teaching"],
-          ["Data analysis and modelling", "Bayesian data analysis; Modeling of social behavior"],
-          ["Philosophy of science", "Introduction to the Philosophy of Quantum Mechanics; The illusion of knowledge and the limits of cognition"]
-        ]
       }
     },
     spie: {
@@ -342,8 +333,7 @@ card: {
         "I designed and wrote the whole tool, from segmentation to the report.",
         "I deployed slice segmentation with the SAM model, and later SAM2.",
         "I added measurement of surface area and transparency over time, and reports comparing tissues, solutions and slice thicknesses.",
-        "In 2026 I extended the tool to handle the team’s entire multi-year measurement database, with data completeness checks.",
-        "I trained a colleague with no programming background to work with the tool on her own."
+        "In 2026 I extended the tool to handle the team’s entire multi-year measurement database, with data completeness checks."
       ],
       how: [
         "A camera records the slice over many hours of clearing.",
@@ -378,8 +368,7 @@ card: {
       role: [
         "I compared image registration methods (phase correlation, Lucas-Kanade, ECC) on measurements with a known displacement.",
         "I proposed a hybrid method: phase correlation for the coarse estimate, Lucas-Kanade for the fine one.",
-        "I carried out the measurements with a camera and a piezo stage.",
-        "I wrote the paper as first author."
+        "I carried out the measurements with a camera and a piezo stage."
       ],
       how: [
         "A piezo stage moves the sample by a set step and the camera records holograms.",
@@ -422,7 +411,7 @@ card: {
     },
     munich2025: {
       title: "Talk at SPIE Optical Metrology", place: "Munich",
-      lead: "I presented ClearAIM: automatic measurement of the transparency and surface area of a tissue slice during clearing. The trip was co-funded by the Excellence Initiative (IDUB) programme of Warsaw University of Technology.",
+      lead: "I presented ClearAIM: automatic measurement of the transparency and surface area of a tissue slice during clearing.",
       event: { type: "Talk", name: "SPIE Optical Metrology 2025", date: "23–26 June 2025", title: "Dynamic quantitative monitoring of tissue optical clearing" }
     },
     pko2025: {

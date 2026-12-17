@@ -179,7 +179,7 @@
       thesis: { about: "Układ do badania preform światłowodowych.", supervisor: "prof. Wacław Urbańczyk" },
       learned: [
         "Fundament z matematyki i fizyki: od mechaniki i elektrodynamiki po mechanikę kwantową i fizykę ciała stałego.",
-        "Optyka fizyczna, światłowody, spektroskopia, źródła i detektory światła. Wykłady z optyki fizycznej i światłowodów prowadził prof. Urbańczyk, późniejszy promotor.",
+        "Optyka fizyczna, światłowody, spektroskopia, źródła i detektory światła.",
         "Programowanie proceduralne i obiektowe, metody numeryczne, MATLAB oraz LabVIEW do sterowania eksperymentem.",
         "Praca w laboratorium: fizyka, elektronika, półprzewodniki, światłowody, a do tego praktyka zawodowa."
       ],
@@ -221,15 +221,6 @@
       thesis: {
         about: "Trzy filary: multipleksing informacji holograficznej, precyzyjna estymacja przesunięć poniżej piksela i rekonstrukcja pola optycznego. Rozprawa jest częścią projektu ERC NaNoLens. Dyscyplina: automatyka, elektronika, elektrotechnika i technologie kosmiczne.",
         supervisor: "dr hab. inż. Maciej Trusiak, prof. uczelni"
-      },
-      program: {
-        title: "Zaliczone przedmioty",
-        groups: [
-          ["Warsztat badacza", "Logika praktyczna; Managing information and knowledge: the Scientist’s toolbox; Skuteczne i efektowne prezentacje w nauce, dydaktyce i biznesie; Prawne i etyczne uwarunkowania działalności naukowej"],
-          ["Dydaktyka", "Metodologia prowadzenia zajęć dydaktycznych"],
-          ["Analiza danych i modelowanie", "Bayesowska analiza danych; Modeling of social behavior"],
-          ["Filozofia nauki", "Introduction to the Philosophy of Quantum Mechanics; Iluzja wiedzy i granice poznania"]
-        ]
       }
     },
     spie: {
@@ -354,8 +345,7 @@
         "Zaprojektowałem i napisałem całe narzędzie, od segmentacji po raport.",
         "Wdrożyłem segmentację skrawka modelem SAM, a później SAM2.",
         "Dodałem pomiar pola powierzchni i przezroczystości w czasie oraz raporty porównujące tkanki, roztwory i grubości skrawków.",
-        "W 2026 rozbudowałem narzędzie tak, żeby obsługiwało całą wieloletnią bazę pomiarów zespołu, z kontrolą kompletności danych.",
-        "Przeszkoliłem współpracowniczkę bez przygotowania programistycznego do samodzielnej pracy z narzędziem."
+        "W 2026 rozbudowałem narzędzie tak, żeby obsługiwało całą wieloletnią bazę pomiarów zespołu, z kontrolą kompletności danych."
       ],
       how: [
         "Kamera nagrywa skrawek przez wiele godzin oczyszczania.",
@@ -390,8 +380,7 @@
       role: [
         "Porównałem metody rejestracji obrazów (korelacja fazowa, Lucas-Kanade, ECC) na pomiarach o znanym przesunięciu.",
         "Zaproponowałem metodę hybrydową: korelacja fazowa zgrubnie, Lucas-Kanade dokładnie.",
-        "Prowadziłem pomiary z kamerą i stolikiem piezo.",
-        "Napisałem publikację jako pierwszy autor."
+        "Prowadziłem pomiary z kamerą i stolikiem piezo."
       ],
       how: [
         "Stolik piezo przesuwa próbkę o zadany krok, kamera rejestruje hologramy.",
@@ -434,7 +423,7 @@
     },
     munich2025: {
       title: "Wystąpienie na SPIE Optical Metrology", place: "Monachium",
-      lead: "Przedstawiłem ClearAIM: automatyczny pomiar przezroczystości i pola powierzchni skrawka w trakcie oczyszczania tkanek. Wyjazd współfinansował program IDUB Politechniki Warszawskiej.",
+      lead: "Przedstawiłem ClearAIM: automatyczny pomiar przezroczystości i pola powierzchni skrawka w trakcie oczyszczania tkanek.",
       event: { type: "Wystąpienie", name: "SPIE Optical Metrology 2025", date: "23–26 czerwca 2025", title: "Dynamic quantitative monitoring of tissue optical clearing" }
     },
     pko2025: {

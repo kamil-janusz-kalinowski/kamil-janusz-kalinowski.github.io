@@ -172,7 +172,7 @@ card: {
       thesis: { about: "用于研究光纤预制棒的实验装置。", supervisor: "Wacław Urbańczyk 教授" },
       learned: [
         "数学和物理基础：从力学、电动力学到量子力学和固体物理。",
-        "物理光学、光纤、光谱学、光源与探测器。物理光学和光纤课程由 Urbańczyk 教授讲授，他后来成为我两篇学位论文的导师。",
+        "物理光学、光纤、光谱学、光源与探测器。",
         "面向过程和面向对象编程、数值方法、MATLAB，以及用于控制实验的 LabVIEW。",
         "实验室工作：物理、电子学、半导体、光纤，另有一次企业实习。"
       ],
@@ -214,15 +214,6 @@ card: {
       thesis: {
         about: "三个支柱：全息信息的复用、亚像素位移的精确估计、光场的重建。论文属于 ERC 项目 NaNoLens。学科：自动化、电子、电气工程与空间技术。",
         supervisor: "Maciej Trusiak 教授"
-      },
-      program: {
-        title: "已修课程",
-        groups: [
-          ["科研基本功", "Practical logic; Managing information and knowledge: the Scientist’s toolbox; Effective presentations in science, teaching and business; Legal and ethical aspects of research"],
-          ["教学", "高等教育教学法"],
-          ["数据分析与建模", "Bayesian data analysis; Modeling of social behavior"],
-          ["科学哲学", "Introduction to the Philosophy of Quantum Mechanics; The illusion of knowledge and the limits of cognition"]
-        ]
       }
     },
     spie: {
@@ -347,8 +338,7 @@ card: {
         "我设计并编写了整个工具，从分割到报告。",
         "我引入了用 SAM 模型（后来是 SAM2）进行的切片分割。",
         "我加入了面积和透明度随时间的测量，以及比较不同组织、溶液和切片厚度的报告。",
-        "2026 年，我扩展了工具，使其能处理团队多年积累的全部测量数据，并检查数据完整性。",
-        "我培训了一位没有编程经验的同事独立使用该工具。"
+        "2026 年，我扩展了工具，使其能处理团队多年积累的全部测量数据，并检查数据完整性。"
       ],
       how: [
         "相机在许多小时的透明化过程中记录切片。",
@@ -383,8 +373,7 @@ card: {
       role: [
         "我在位移已知的测量数据上比较了多种图像配准方法（相位相关、Lucas-Kanade、ECC）。",
         "我提出了一种混合方法：相位相关做粗估计，Lucas-Kanade 做精估计。",
-        "我用相机和压电位移台完成了测量。",
-        "我作为第一作者撰写了论文。"
+        "我用相机和压电位移台完成了测量。"
       ],
       how: [
         "压电位移台把样品移动设定的步长，相机记录全息图。",
@@ -427,7 +416,7 @@ card: {
     },
     munich2025: {
       title: "SPIE Optical Metrology 口头报告", place: "慕尼黑",
-      lead: "我介绍了 ClearAIM：在透明化过程中自动测量组织切片的透明度和面积。此行由华沙理工大学“卓越计划”（IDUB）共同资助。",
+      lead: "我介绍了 ClearAIM：在透明化过程中自动测量组织切片的透明度和面积。",
       event: { type: "口头报告", name: "SPIE Optical Metrology 2025", date: "2025 年 6 月 23–26 日", title: "Dynamic quantitative monitoring of tissue optical clearing" }
     },
     pko2025: {

@@ -168,7 +168,7 @@ card: {
       thesis: { about: "Un apparato per lo studio delle preforme di fibra ottica.", supervisor: "Prof. Wacław Urbańczyk" },
       learned: [
         "Basi di matematica e fisica: dalla meccanica e dall’elettrodinamica alla meccanica quantistica e alla fisica dello stato solido.",
-        "Ottica fisica, fibre ottiche, spettroscopia, sorgenti e rivelatori di luce. Le lezioni di ottica fisica e di fibre ottiche erano tenute dal Prof. Urbańczyk, in seguito relatore delle mie tesi.",
+        "Ottica fisica, fibre ottiche, spettroscopia, sorgenti e rivelatori di luce.",
         "Programmazione procedurale e a oggetti, metodi numerici, MATLAB e LabVIEW per il controllo degli esperimenti.",
         "Lavoro di laboratorio: fisica, elettronica, semiconduttori, fibre ottiche, più un tirocinio in azienda."
       ],
@@ -210,15 +210,6 @@ card: {
       thesis: {
         about: "Tre pilastri: multiplexing dell’informazione olografica, stima precisa degli spostamenti subpixel e ricostruzione del campo ottico. La tesi fa parte del progetto ERC NaNoLens. Disciplina: automatica, elettronica, elettrotecnica e tecnologie spaziali.",
         supervisor: "Prof. Maciej Trusiak"
-      },
-      program: {
-        title: "Corsi superati",
-        groups: [
-          ["Strumenti del ricercatore", "Practical logic; Managing information and knowledge: the Scientist’s toolbox; Effective presentations in science, teaching and business; Legal and ethical aspects of research"],
-          ["Didattica", "Metodologia dell’insegnamento universitario"],
-          ["Analisi dei dati e modellizzazione", "Bayesian data analysis; Modeling of social behavior"],
-          ["Filosofia della scienza", "Introduction to the Philosophy of Quantum Mechanics; The illusion of knowledge and the limits of cognition"]
-        ]
       }
     },
     spie: {
@@ -343,8 +334,7 @@ card: {
         "Ho progettato e scritto l’intero strumento, dalla segmentazione al report.",
         "Ho introdotto la segmentazione delle sezioni con il modello SAM e poi con SAM2.",
         "Ho aggiunto la misura dell’area e della trasparenza nel tempo e report che confrontano tessuti, soluzioni e spessori delle sezioni.",
-        "Nel 2026 ho esteso lo strumento per gestire l’intera base di misure pluriennale del gruppo, con controllo della completezza dei dati.",
-        "Ho formato una collega senza esperienza di programmazione a lavorare con lo strumento in autonomia."
+        "Nel 2026 ho esteso lo strumento per gestire l’intera base di misure pluriennale del gruppo, con controllo della completezza dei dati."
       ],
       how: [
         "Una fotocamera registra la sezione per molte ore di chiarificazione.",
@@ -379,8 +369,7 @@ card: {
       role: [
         "Ho confrontato metodi di registrazione delle immagini (correlazione di fase, Lucas-Kanade, ECC) su misure con spostamento noto.",
         "Ho proposto un metodo ibrido: correlazione di fase per la stima grossolana, Lucas-Kanade per quella fine.",
-        "Ho eseguito le misure con fotocamera e tavolino piezoelettrico.",
-        "Ho scritto l’articolo come primo autore."
+        "Ho eseguito le misure con fotocamera e tavolino piezoelettrico."
       ],
       how: [
         "Un tavolino piezoelettrico sposta il campione di un passo prefissato e la fotocamera registra gli ologrammi.",
@@ -423,7 +412,7 @@ card: {
     },
     munich2025: {
       title: "Intervento a SPIE Optical Metrology", place: "Monaco di Baviera",
-      lead: "Ho presentato ClearAIM: la misura automatica della trasparenza e dell’area di una sezione di tessuto durante la chiarificazione. Il viaggio è stato cofinanziato dal programma Iniziativa di eccellenza (IDUB) del Politecnico di Varsavia.",
+      lead: "Ho presentato ClearAIM: la misura automatica della trasparenza e dell’area di una sezione di tessuto durante la chiarificazione.",
       event: { type: "Intervento orale", name: "SPIE Optical Metrology 2025", date: "23–26 giugno 2025", title: "Dynamic quantitative monitoring of tissue optical clearing" }
     },
     pko2025: {
